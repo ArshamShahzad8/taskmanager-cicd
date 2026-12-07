@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1 id="page-heading">Task Manager</h1>
+    <p class="subtitle">Flask + MySQL &middot; deployed by Jenkins CI/CD</p>
+
+    <form id="add-form" action="{{ url_for('add_task') }}" method="post">
+      <input id="task-input" name="title" type="text" placeholder="Enter a new task" required>
+      <button id="add-button" type="submit">Add Task</button>
+    </form>
+
+    <ul id="task-list">
+      {% for task in tasks %}
+      <li class="task {% if task.done %}done{% endif %}" data-id="{{ task.id }}">
+        <span class="task-title">{{ task.title }}</span>
+        <form action="{{ url_for('toggle_task', task_id=task.id) }}" method="post">
+          <button class="toggle-button" type="submit">{% if task.done %}Undo{% else %}Done{% endif %}</button>
+        </form>
+        <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post">
+          <button class="delete-button" type="submit">Delete</button>
+        </form>
+      </li>
+      {% else %}
+      <li id="empty-message">No tasks yet.</li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
